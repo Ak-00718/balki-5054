@@ -1,0 +1,19 @@
+from github import Github
+
+# Step 1: Authenticate with your token
+token = "YOUR_PERSONAL_ACCESS_TOKEN"
+g = Github(token)
+
+# Step 2: Get your repository
+repo = g.get_user().get_repo("python-demo")  # replace with your repo name
+
+# Step 3: Upload a file
+file_path = "src/my_script.py"  # local file path
+with open(file_path, "r") as file:
+    content = file.read()
+
+# Step 4: Create the file in GitHub
+repo.create_file(file_path, "Add my_script.py", content)
+
+print("File uploaded successfully!")
+
